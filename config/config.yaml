@@ -1,0 +1,117 @@
+# Indian Multi-Asset Indicator Configuration
+
+# Data Sources Configuration
+data_sources:
+  indian_stocks:
+    primary: "NSE"
+    secondary: "BSE"
+    api_base_url: "https://indianapi.in"
+    
+  bonds:
+    government_bonds:
+      source: "RBI"
+      api_url: "https://www.rbi.org.in/Scripts/api_database.aspx"
+    corporate_bonds:
+      source: "NSE_BOND"
+      
+  commodities:
+    exchange: "MCX"
+    api_url: "https://indianapi.in/commodities"
+    
+  alternatives:
+    reits: "NSE_REIT"
+    invits: "NSE_INVIT"
+    
+  economic_data:
+    inflation: "RBI_CPI"
+    gdp: "MOSPI"
+    policy_rate: "RBI_REPO"
+
+# Asset Allocation Weights (inspired by JP Morgan DMAS)
+asset_allocation:
+  default_weights:
+    equities: 0.40      # 40% equity allocation
+    fixed_income: 0.35  # 35% bonds
+    commodities: 0.15   # 15% commodities
+    alternatives: 0.05  # 5% alternatives
+    cash: 0.05         # 5% cash
+    
+  risk_adjustments:
+    low_risk:
+      equities: 0.25
+      fixed_income: 0.50
+      commodities: 0.10
+      alternatives: 0.05
+      cash: 0.10
+      
+    high_risk:
+      equities: 0.60
+      fixed_income: 0.20
+      commodities: 0.15
+      alternatives: 0.05
+      cash: 0.00
+
+# Indian Market Specific Indices
+indices:
+  equity:
+    large_cap: ["NIFTY50", "SENSEX"]
+    mid_cap: ["NIFTYMIDCAP100", "BSE_MIDCAP"]
+    small_cap: ["NIFTYSMALLCAP100", "BSE_SMALLCAP"]
+    sectoral:
+      - "NIFTY_BANK"
+      - "NIFTY_IT"
+      - "NIFTY_PHARMA"
+      - "NIFTY_AUTO"
+      - "NIFTY_FMCG"
+      - "NIFTY_METAL"
+      - "NIFTY_ENERGY"
+      
+  fixed_income:
+    government: ["10Y_GSEC", "5Y_GSEC", "2Y_GSEC"]
+    corporate: ["AAA_CORP", "AA_CORP"]
+    
+  commodities:
+    metals: ["GOLD", "SILVER", "COPPER", "ALUMINIUM"]
+    energy: ["CRUDEOIL", "NATURALGAS"]
+    agriculture: ["WHEAT", "RICE", "SUGAR"]
+
+# Risk Management
+risk_management:
+  volatility_lookback: 252  # days
+  correlation_lookback: 126  # days
+  max_sector_weight: 0.25
+  max_single_stock_weight: 0.05
+  rebalancing_frequency: "monthly"
+  
+# Indicator Calculation Parameters
+indicator_params:
+  momentum_period: 21
+  volatility_period: 252
+  correlation_period: 126
+  rsi_period: 14
+  moving_average_periods: [20, 50, 200]
+  
+# Visualization Settings
+visualization:
+  default_theme: "plotly_white"
+  colors:
+    equities: "#1f77b4"
+    fixed_income: "#ff7f0e"
+    commodities: "#2ca02c"
+    alternatives: "#d62728"
+    cash: "#9467bd"
+    
+# Database Configuration
+database:
+  type: "sqlite"
+  path: "data/indian_multiasset.db"
+  
+# Caching
+cache:
+  enabled: true
+  ttl: 3600  # 1 hour in seconds
+  
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/indian_multiasset.log"
